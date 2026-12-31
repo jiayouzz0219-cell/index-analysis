@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Share Web · 本机联调</title>
+<style>body{font:16px/1.7 system-ui;background:#f3f6fa;color:#17304c;margin:8vh auto;max-width:690px;padding:18px}main{background:white;padding:6%;border-radius:16px;border:1px solid #dae1eb}button,a{font:inherit;background:#ffb435;padding:10px 16px;border:0;border-radius:8px;color:#16273b;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}a{background:#eef4fc}pre{white-space:pre-wrap;background:#f5f8fc;padding:15px}small{color:#516680}</style>
+<main><small>AMAZON LISTING · SHARE WEB / 本机联调</small><h1>连接这台电脑的工作台</h1><p>请先启动本机试用服务。连接后，在本机窗口确认 ChatGPT 授权并执行一次示例。仅使用虚构的笔记本商品，可能消耗套餐额度。</p>
+<button id="go">连接本机并测试</button><a href="http://127.0.0.1:18641/" rel="noopener" target="_blank">打开本机工作台</a><pre id="status">等待连接</pre><small>登录和模型调用在本机完成。本页仅显示测试状态和示例标题。</small></main>
+<script>
+let child;const local='http://127.0.0.1:18641',label=document.querySelector('pre');
+document.querySelector('button').onclick=()=>{child=window.open(local+'/bridge','_blank','popup,width=660,height=610');label.textContent=child?'等待本机响应，请查看新窗口。':'请允许弹出窗口后重试。'};
+window.onmessage=e=>{if(e.origin===local&&e.source===child&&e.data?.kind==='share-trial')label.textContent=e.data.text}
+</script></html>
